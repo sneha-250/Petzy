@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Petzy Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .password-box {
+            position: relative;
+        }
+        .eye {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            user-select: none;
+        }
+        .toggle-form {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .toggle-form a {
+            color: #ff6b6b;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="login-card">
+        <div class="logo-star">✦</div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginFormContainer">
+            <h2>Welcome again!</h2>
+            <p class="subtitle">Please enter your details</p>
+
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <div class="password-box">
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    <span class="eye" id="toggleLoginPassword">👁</span>
+                </div>
+
+                <div class="options single">
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">Log In</button>
+
+                <div id="loginMessage" class="message"></div>
+            </form>
+
+            <div class="toggle-form">
+                Don't have an account? <a id="showRegister">Register here</a>
+            </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="registerFormContainer" style="display: none;">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Petzy today</p>
+
+            <form id="registerForm" style="display: block;">
+                <label>Full Name</label>
+                <input type="text" id="registerName" placeholder="Enter your name" required>
+
+                <label>Email</label>
+                <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <div class="password-box">
+                    <input type="password" id="registerPassword" placeholder="Create password" required>
+                    <span class="eye" id="toggleRegisterPassword">👁</span>
+                </div>
+
+                <button type="submit" class="login-btn">Register</button>
+
+                <div id="registerMessage" class="message"></div>
+            </form>
+
+            <div class="toggle-form">
+                Already have an account? <a id="showLogin">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="brand-section">
+        <h1 class="brand-name">petzy</h1>
+        <p class="tagline">FOREVER HOMES FOR FURRY FRIENDS</p>
+        <img src="assets/pets.png" alt="Pets illustration" class="pets-img">
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotModal" style="display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;">
+    <div style="background:white;padding:40px;max-width:420px;width:90%;border-radius:15px;">
+        <h2 style="color:#3f3b57;margin-bottom:8px;">Reset Password</h2>
+
+        <!-- Step 1: Enter email -->
+        <div id="forgotStep1">
+            <p style="color:#908ca3;margin-bottom:20px;">Enter your email and we'll generate a reset token.</p>
+            <input type="email" id="forgotEmail" placeholder="Your email" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;">
+            <div style="display:flex;gap:10px;">
+                <button onclick="submitForgot()" style="flex:1;padding:12px;background:#3f3b57;color:white;border:none;border-radius:8px;cursor:pointer;">Get Reset Token</button>
+                <button onclick="closeForgotModal()" style="flex:1;padding:12px;background:#f0f0f0;border:none;border-radius:8px;cursor:pointer;">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Enter token + new password -->
+        <div id="forgotStep2" style="display:none;">
+            <p style="color:#908ca3;margin-bottom:15px;">Copy the token below and enter your new password.</p>
+            <div id="resetTokenDisplay" style="background:#f0eeff;padding:10px;border-radius:8px;font-size:12px;word-break:break-all;margin-bottom:15px;color:#3f3b57;"></div>
+            <input type="text" id="resetTokenInput" placeholder="Paste token here" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:10px;">
+            <input type="password" id="newPassword" placeholder="New password (min 5 chars)" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;">
+            <div style="display:flex;gap:10px;">
+                <button onclick="submitReset()" style="flex:1;padding:12px;background:#3f3b57;color:white;border:none;border-radius:8px;cursor:pointer;">Reset Password</button>
+                <button onclick="closeForgotModal()" style="flex:1;padding:12px;background:#f0f0f0;border:none;border-radius:8px;cursor:pointer;">Cancel</button>
+            </div>
+        </div>
+
+        <div id="forgotMsg" style="margin-top:12px;font-size:14px;font-weight:bold;text-align:center;"></div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+    // Check if we should show registration form on load
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('register') === 'true') {
+        document.getElementById('loginFormContainer').style.display = 'none';
+        document.getElementById('registerFormContainer').style.display = 'block';
+    }
+
+    // Toggle between login and register forms
+    document.getElementById('showRegister').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('loginFormContainer').style.display = 'none';
+        document.getElementById('registerFormContainer').style.display = 'block';
+    });
+
+    document.getElementById('showLogin').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('registerFormContainer').style.display = 'none';
+        document.getElementById('loginFormContainer').style.display = 'block';
+    });
+
+    // Login Form Handler
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+        const message = document.getElementById("loginMessage");
+
+        try {
+            const response = await AuthAPI.login(email, password);
+            
+            message.textContent = "Login successful! Redirecting...";
+            message.className = "message success";
+
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("userName", response.user.name);
+            localStorage.setItem("userEmail", response.user.email);
+            localStorage.setItem("userRole", response.user.role);
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1000);
+
+        } catch (error) {
+            message.textContent = error.message || "Login failed. Please try again.";
+            message.className = "message error";
+        }
+    });
+
+    // Register Form Handler
+    document.getElementById("registerForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("registerName").value;
+        const email = document.getElementById("registerEmail").value;
+        const password = document.getElementById("registerPassword").value;
+        const message = document.getElementById("registerMessage");
+
+        if (password.length < 5) {
+            message.textContent = "Password must be at least 5 characters long";
+            message.className = "message error";
+            return;
+        }
+
+        try {
+            const response = await AuthAPI.register(name, email, password);
+            
+            message.textContent = "Registration successful! Redirecting...";
+            message.className = "message success";
+
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("userName", response.user.name);
+            localStorage.setItem("userEmail", response.user.email);
+            localStorage.setItem("userRole", response.user.role);
+            sessionStorage.setItem("justRegistered", "true");
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1000);
+
+        } catch (error) {
+            message.textContent = error.message || "Registration failed. Please try again.";
+            message.className = "message error";
+        }
+    });
+
+    // Forgot Password
+    document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('forgotModal').style.display = 'flex';
+        document.getElementById('forgotStep1').style.display = 'block';
+        document.getElementById('forgotStep2').style.display = 'none';
+        document.getElementById('forgotMsg').textContent = '';
+    });
+
+    function closeForgotModal() {
+        document.getElementById('forgotModal').style.display = 'none';
+    }
+
+    async function submitForgot() {
+        const email = document.getElementById('forgotEmail').value;
+        const msg = document.getElementById('forgotMsg');
+        if (!email) { msg.style.color='red'; msg.textContent='Please enter your email.'; return; }
+        try {
+            const res = await AuthAPI.forgotPassword(email);
+            document.getElementById('resetTokenDisplay').textContent = res.reset_token;
+            document.getElementById('resetTokenInput').value = res.reset_token;
+            document.getElementById('forgotStep1').style.display = 'none';
+            document.getElementById('forgotStep2').style.display = 'block';
+            msg.style.color = 'green';
+            msg.textContent = 'Token generated! Enter your new password below.';
+        } catch(e) {
+            msg.style.color = 'red';
+            msg.textContent = e.message || 'Email not found.';
+        }
+    }
+
+    async function submitReset() {
+        const token = document.getElementById('resetTokenInput').value;
+        const newPass = document.getElementById('newPassword').value;
+        const msg = document.getElementById('forgotMsg');
+        if (newPass.length < 5) { msg.style.color='red'; msg.textContent='Password must be at least 5 characters.'; return; }
+        try {
+            await AuthAPI.resetPassword(token, newPass);
+            msg.style.color = 'green';
+            msg.textContent = 'Password reset! You can now login.';
+            setTimeout(closeForgotModal, 2000);
+        } catch(e) {
+            msg.style.color = 'red';
+            msg.textContent = e.message || 'Reset failed.';
+        }
+    }
+
+    // Show/Hide Password Toggle
+    document.getElementById("toggleLoginPassword").addEventListener("click", function () {
+        const passwordField = document.getElementById("loginPassword");
+        passwordField.type = passwordField.type === "password" ? "text" : "password";
+    });
+
+    document.getElementById("toggleRegisterPassword").addEventListener("click", function () {
+        const passwordField = document.getElementById("registerPassword");
+        passwordField.type = passwordField.type === "password" ? "text" : "password";
+    });
+</script>
+
+</body>
+</html>

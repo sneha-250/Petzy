@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Petzy | Home</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="#">Petzy</a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/pets">Adopt</a></li>
+        <li><a href="#service">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li id="authLink"><a href="/login">Login</a></li>
+      </ul>
+    </nav>
+    <header id="home">
+      <div class="section__container header__container">
+        <div class="header__content">
+          <h4>Welcome to</h4>
+          <h1><span>Petzy</span></h1>
+          <h2>We love pets like you do :)</h2>
+          <p>
+            An effort to ensure all lonley pets have a home
+            to lead happy, healthy lives.
+          </p>
+          <div class="header__btn">
+            <button onclick="window.location.href='/login?register=true'">
+              Start Here!
+              <span><i class="ri-arrow-right-line"></i></span>
+            </button>
+          </div>
+        </div>
+        <div class="header__image">
+          <img
+            src="assets/header-bg.png"
+            alt="header-bg"
+            class="header__image-bg"
+          />
+          <img src="assets/header.png" alt="header" />
+        </div>
+      </div>
+      <div class="header__bottom"></div>
+    </header>
+
+    <section class="section__container intro__container">
+      <p class="section__subheader">Intro</p>
+      <h2 class="section__header">Get to know us more</h2>
+      <div class="intro__grid">
+        <div class="intro__card">
+          <div class="intro__image">
+            <img src="assets/intro-1.png" alt="intro" />
+          </div>
+          <h4>Pet Shelters</h4>
+          <p>
+            All animals are from local shelters, making an effort to get animal out of streets to 
+            proper homes.
+          </p>
+          <a href="/pets">Browse Pets</a>
+        </div>
+        <div class="intro__card">
+          <div class="intro__image">
+            <img src="assets/intro-2.png" alt="intro" />
+          </div>
+          <h4>Vet Services</h4>
+          <p>
+            Offering a wide range of veterinary services to keep your pets
+            healthy and happy.
+          </p>
+          <a href="#service">View Services</a>
+        </div>
+        <div class="intro__card">
+          <div class="intro__image">
+            <img src="assets/intro-3.png" alt="intro" />
+          </div>
+          <h4>Contact Us</h4>
+          <p>
+            Reach out to us for any inquiries or schedule an appointment for
+            your pet.
+          </p>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container about__container" id="about">
+      <p class="section__subheader">About Us</p>
+      <h2 class="section__header">What we can do for you</h2>
+      <div class="about__row">
+        <div class="about__image">
+          <img src="assets/about-1.jpg" alt="about" />
+        </div>
+        <div class="about__content">
+          <span><img src="assets/about-1-icon.png" alt="about-icon" /></span>
+          <h4>Let us help you find your fluffy best friends</h4>
+          <p>
+            We will find the best pet match for you, making sure its the
+            right home for them and the right companion for you.
+          </p>
+        </div>
+      </div>
+      <div class="about__row">
+        <div class="about__image">
+          <img src="assets/about-2.jpg" alt="about" />
+        </div>
+        <div class="about__content">
+          <span><img src="assets/about-2-icon.png" alt="about-icon" /></span>
+          <h4>Caring personal will take care of your pet</h4>
+          <p>
+            Your pet will be in good hands with our compassionate and
+            well-trained staff, who treat every pet like family.
+          </p>
+        </div>
+      </div>
+      <div class="about__row">
+        <div class="about__image">
+          <img src="assets/about-3.jpg" alt="about" />
+        </div>
+        <div class="about__content">
+          <span><img src="assets/about-3-icon.png" alt="about-icon" /></span>
+          <h4>Let us groom your precious and loved pet</h4>
+          <p>
+            From bathing to styling, we offer professional grooming services to
+            keep your pet looking and feeling their best.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container service__container" id="service">
+      <p class="section__subheader">Services</p>
+      <h2 class="section__header">What we can do for you</h2>
+      <div class="service__flex">
+        <div class="service__card" onclick="openBookingModal('Pet Care')" style="cursor:pointer;">
+          <div><img src="assets/service-1.png" alt="service" /></div>
+          <p>Pet Care</p>
+        </div>
+        <div class="service__card" onclick="openBookingModal('Grooming Services')" style="cursor:pointer;">
+          <div><img src="assets/service-2.png" alt="service" /></div>
+          <p>Grooming Services</p>
+        </div>
+        <div class="service__card" onclick="openBookingModal('Nutrition Counseling')" style="cursor:pointer;">
+          <div><img src="assets/service-3.png" alt="service" /></div>
+          <p>Nutrition Counseling</p>
+        </div>
+        <div class="service__card" onclick="openBookingModal('Behavioral Consultation')" style="cursor:pointer;">
+          <div><img src="assets/service-4.png" alt="service" /></div>
+          <p>Behavioral Consultation</p>
+        </div>
+        <div class="service__card" onclick="openBookingModal('Pet Boarding Services')" style="cursor:pointer;">
+          <div><img src="assets/service-5.png" alt="service" /></div>
+          <p>Pet Boarding Services</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section__container instagram__container">
+      <p>FOLLOW</p>
+      <h2 class="section__header">Instagram</h2>
+      <div class="instagram__grid">
+        <img src="assets/instagram-1.jpg" alt="instagram" />
+        <img src="assets/instagram-2.jpg" alt="instagram" />
+        <img src="assets/instagram-3.jpg" alt="instagram" />
+        <img src="assets/instagram-4.jpg" alt="instagram" />
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="#">Petzy</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul class="footer__links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Faq</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Address</h4>
+          <ul class="footer__links">
+            <li><a href="#">Bangalore, India</a></li>
+            <li><a href="#">View on Maps</a></li>
+          </ul>
+          <br />
+          <h4>Inquiries</h4>
+          <ul class="footer__links">
+            <li><a href="#">+91 0000000000</a></li>
+            <li><a href="#">info@petzy.com</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Newsletter</h4>
+          <p>Stay updated with our latest news</p>
+          <form id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Your email" required />
+            <button type="submit" class="btn">
+              <i class="ri-arrow-right-line"></i>
+            </button>
+          </form>
+          <div id="newsletterMsg" style="font-size:13px; margin-top:8px;"></div>
+          <br />
+          <h4>Contact Us</h4>
+          <form id="contactForm" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <input type="text" id="contactName" placeholder="Your name" required style="padding:8px; border-radius:6px; border:1px solid #ccc; font-size:14px;">
+            <input type="email" id="contactEmail" placeholder="Your email" required style="padding:8px; border-radius:6px; border:1px solid #ccc; font-size:14px;">
+            <textarea id="contactMessage" placeholder="Your message" rows="3" required style="padding:8px; border-radius:6px; border:1px solid #ccc; font-size:14px; resize:vertical;"></textarea>
+            <button type="submit" style="padding:8px; background:#3f3b57; color:white; border:none; border-radius:6px; cursor:pointer; font-size:14px;">Send Message</button>
+          </form>
+          <div id="contactMsg" style="font-size:13px; margin-top:8px;"></div>
+          <br />
+          <h4>Follow Us</h4>
+          <ul class="footer__socials">
+            <li>
+              <a href="#"><i class="ri-facebook-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-twitter-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-youtube-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-pinterest-line"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-instagram-line"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-tiktok-fill"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2026 Petzy. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="api.js"></script>
+    <script src="main.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function() {
+
+        // ── Nav: show profile icon if logged in ──
+        const loggedIn = localStorage.getItem('loggedIn');
+        const userName = localStorage.getItem('userName');
+        const authLink = document.getElementById('authLink');
+        if (loggedIn === 'true' && userName) {
+          authLink.innerHTML = `<a href="/profile" style="display:flex;align-items:center;gap:8px;">
+            <i class="ri-user-circle-line" style="font-size:24px;"></i>
+            <span>${userName}</span>
+          </a>`;
+        }
+
+        // ── "Start Here" post-register redirect ──
+        // If user just registered and landed here, guide them to adopt page
+        const justRegistered = sessionStorage.getItem('justRegistered');
+        if (justRegistered) {
+          sessionStorage.removeItem('justRegistered');
+          const banner = document.createElement('div');
+          banner.innerHTML = `
+            <div style="position:fixed;top:0;left:0;width:100%;background:#3f3b57;color:white;text-align:center;padding:14px;z-index:9999;font-size:15px;">
+              🎉 Welcome to Petzy! Ready to find your perfect companion?
+              <a href="/pets" style="color:#dcd7f8;font-weight:bold;margin-left:10px;text-decoration:underline;">Browse Pets →</a>
+              <span onclick="this.parentElement.parentElement.remove()" style="float:right;cursor:pointer;margin-right:20px;">✕</span>
+            </div>`;
+          document.body.prepend(banner);
+        }
+
+        // ── Newsletter form ──
+        document.getElementById('newsletterForm').addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const email = document.getElementById('newsletterEmail').value;
+          const msg = document.getElementById('newsletterMsg');
+          try {
+            await NewsletterAPI.subscribe(email);
+            msg.style.color = 'lightgreen';
+            msg.textContent = '✓ Subscribed successfully!';
+            this.reset();
+          } catch (err) {
+            msg.style.color = '#ffaaaa';
+            msg.textContent = err.message || 'Already subscribed or invalid email.';
+          }
+        });
+
+        // ── Contact form ──
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const msg = document.getElementById('contactMsg');
+          try {
+            await ContactAPI.submit({
+              name: document.getElementById('contactName').value,
+              email: document.getElementById('contactEmail').value,
+              message: document.getElementById('contactMessage').value
+            });
+            msg.style.color = 'lightgreen';
+            msg.textContent = '✓ Message sent! We\'ll get back to you soon.';
+            this.reset();
+          } catch (err) {
+            msg.style.color = '#ffaaaa';
+            msg.textContent = 'Failed to send. Please try again.';
+          }
+        });
+
+      });
+
+      // ── Service booking modal ──
+      function openBookingModal(serviceName) {
+        if (!localStorage.getItem('loggedIn')) {
+          alert('Please login to book a service.');
+          window.location.href = '/login';
+          return;
+        }
+        document.getElementById('bookingServiceName').textContent = serviceName;
+        document.getElementById('bookingService').value = serviceName;
+        document.getElementById('bookingMsg').textContent = '';
+        document.getElementById('bookingForm').reset();
+        document.getElementById('bookingService').value = serviceName;
+        document.getElementById('bookingModal').style.display = 'flex';
+      }
+
+      function closeBookingModal() {
+        document.getElementById('bookingModal').style.display = 'none';
+      }
+    </script>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" style="display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;">
+      <div style="background:white;padding:40px;max-width:480px;width:90%;border-radius:15px;position:relative;">
+        <h2 style="color:#3f3b57;margin-bottom:5px;"><i class="ri-calendar-line"></i> Book a Service</h2>
+        <p style="color:#908ca3;margin-bottom:20px;">Booking: <strong id="bookingServiceName"></strong></p>
+        <form id="bookingForm">
+          <input type="hidden" id="bookingService">
+          <label style="display:block;margin-bottom:5px;color:#3f3b57;font-weight:500;">Your Pet's Name</label>
+          <input type="text" id="bookingPetName" placeholder="e.g. Max" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;">
+          <label style="display:block;margin-bottom:5px;color:#3f3b57;font-weight:500;">Pet Type</label>
+          <select id="bookingPetType" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;">
+            <option value="">Select pet type</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Bird">Bird</option>
+            <option value="Rabbit">Rabbit</option>
+            <option value="Hamster">Hamster</option>
+            <option value="Guinea Pig">Guinea Pig</option>
+            <option value="Other">Other</option>
+          </select>
+          <label style="display:block;margin-bottom:5px;color:#3f3b57;font-weight:500;">Preferred Date</label>
+          <input type="date" id="bookingDate" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;">
+          <label style="display:block;margin-bottom:5px;color:#3f3b57;font-weight:500;">Preferred Time</label>
+          <select id="bookingTime" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;">
+            <option value="">Select a time</option>
+            <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+            <option>12:00 PM</option><option>2:00 PM</option><option>3:00 PM</option>
+            <option>4:00 PM</option>
+          </select>
+          <label style="display:block;margin-bottom:5px;color:#3f3b57;font-weight:500;">Notes (optional)</label>
+          <textarea id="bookingNotes" placeholder="Any special requirements..." rows="3" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;margin-bottom:15px;resize:vertical;"></textarea>
+          <div id="bookingMsg" style="font-size:14px;font-weight:bold;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:10px;">
+            <button type="submit" style="flex:1;padding:12px;background:#3f3b57;color:white;border:none;border-radius:8px;cursor:pointer;font-size:15px;">Confirm Booking</button>
+            <button type="button" onclick="closeBookingModal()" style="flex:1;padding:12px;background:#f0f0f0;color:#333;border:none;border-radius:8px;cursor:pointer;font-size:15px;">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const msg = document.getElementById('bookingMsg');
+        try {
+          await BookingsAPI.create({
+            service: document.getElementById('bookingService').value,
+            pet_name: document.getElementById('bookingPetName').value,
+            pet_type: document.getElementById('bookingPetType').value,
+            date: document.getElementById('bookingDate').value,
+            time: document.getElementById('bookingTime').value,
+            notes: document.getElementById('bookingNotes').value
+          });
+          msg.style.color = 'green';
+          msg.textContent = '✓ Booking confirmed! Check your profile for details.';
+          setTimeout(closeBookingModal, 2000);
+        } catch (err) {
+          msg.style.color = 'red';
+          msg.textContent = err.message || 'Booking failed. Please try again.';
+        }
+      });
+
+      document.getElementById('bookingModal').addEventListener('click', function(e) {
+        if (e.target === this) closeBookingModal();
+      });
+    </script>
+  </body>
+</html>

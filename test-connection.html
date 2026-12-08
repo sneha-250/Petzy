@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petzy Backend Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        h1 {
+            color: #333;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Petzy Backend Connection Test</h1>
+    
+    <div class="test-box">
+        <h2>Step 1: Check Backend Server</h2>
+        <button onclick="testBackendHealth()">Test Backend Connection</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 2: Test API Endpoints</h2>
+        <button onclick="testGetPets()">Test Get Pets</button>
+        <button onclick="testLogin()">Test Login</button>
+        <div id="apiResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 3: Test Different URLs</h2>
+        <button onclick="testMultipleUrls()">Test All URL Variations</button>
+        <div id="urlResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Instructions</h2>
+        <div class="info">
+            <strong>Before testing:</strong>
+            <ol>
+                <li>Make sure MongoDB is running</li>
+                <li>Start the backend server: <code>cd backend && python app.py</code></li>
+                <li>You should see "✓ Connected to MongoDB" in the terminal</li>
+                <li>Click the test buttons above</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const urls = [
+            'http://localhost:5000',
+            'http://127.0.0.1:5000',
+            'http://0.0.0.0:5000'
+        ];
+
+        async function testBackendHealth() {
+            const result = document.getElementById('healthResult');
+            result.innerHTML = '<div class="loading">Testing backend connection...</div>';
+
+            for (const baseUrl of urls) {
+                try {
+                    const response = await fetch(baseUrl, {
+                        method: 'GET',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    
+                    const data = await response.json();
+                    
+                    result.innerHTML = `
+                        <div class="status success">
+                            ✅ Backend is running!<br>
+                            <strong>URL:</strong> ${baseUrl}<br>
+                            <strong>Status:</strong> ${data.status}<br>
+                            <strong>Message:</strong> ${data.message}
+                        </div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    return; // Success, stop testing other URLs
+                } catch (error) {
+                    console.error(`Failed to connect to ${baseUrl}:`, error);
+                }
+            }
+
+            // If we get here, all URLs failed
+            result.innerHTML = `
+                <div class="status error">
+                    ❌ Cannot connect to backend server!<br><br>
+                    <strong>Possible issues:</strong><br>
+                    1. Backend server is not running<br>
+                    2. Backend is running on a different port<br>
+                    3. Firewall is blocking the connection<br><br>
+                    <strong>Solution:</strong><br>
+                    Open terminal and run:<br>
+                    <code>cd backend</code><br>
+                    <code>python app.py</code>
+                </div>
+            `;
+        }
+
+        async function testGetPets() {
+            const result = document.getElementById('apiResult');
+            result.innerHTML = '<div class="loading">Testing Get Pets API...</div>';
+
+            for (const baseUrl of urls) {
+                try {
+                    const response = await fetch(`${baseUrl}/api/pets`, {
+                        method: 'GET',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    
+                    const data = await response.json();
+                    
+                    result.innerHTML = `
+                        <div class="status success">
+                            ✅ Get Pets API working!<br>
+                            <strong>URL:</strong> ${baseUrl}/api/pets<br>
+                            <strong>Pets found:</strong> ${data.length}
+                        </div>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    return;
+                } catch (error) {
+                    console.error(`Failed to get pets from ${baseUrl}:`, error);
+                }
+            }
+
+            result.innerHTML = `
+                <div class="status error">
+                    ❌ Get Pets API failed!<br>
+                    Check if backend server is running.
+                </div>
+            `;
+        }
+
+        async function testLogin() {
+            const result = document.getElementById('apiResult');
+            result.innerHTML = '<div class="loading">Testing Login API...</div>';
+
+            const loginData = {
+                email: 'admin@petzy.com',
+                password: '12345'
+            };
+
+            for (const baseUrl of urls) {
+                try {
+                    const response = await fetch(`${baseUrl}/api/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(loginData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        result.innerHTML = `
+                            <div class="status success">
+                                ✅ Login API working!<br>
+                                <strong>URL:</strong> ${baseUrl}/api/auth/login<br>
+                                <strong>User:</strong> ${data.user.name}<br>
+                                <strong>Email:</strong> ${data.user.email}<br>
+                                <strong>Token:</strong> ${data.token.substring(0, 20)}...
+                            </div>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        `;
+                        return;
+                    } else {
+                        result.innerHTML = `
+                            <div class="status error">
+                                ❌ Login failed: ${data.message}<br>
+                                Make sure you ran: <code>python seed_data.py</code>
+                            </div>
+                        `;
+                        return;
+                    }
+                } catch (error) {
+                    console.error(`Failed to login at ${baseUrl}:`, error);
+                }
+            }
+
+            result.innerHTML = `
+                <div class="status error">
+                    ❌ Login API failed!<br>
+                    Backend server may not be running.
+                </div>
+            `;
+        }
+
+        async function testMultipleUrls() {
+            const result = document.getElementById('urlResult');
+            result.innerHTML = '<div class="loading">Testing all URL variations...</div>';
+
+            let html = '<h3>Testing Results:</h3>';
+
+            for (const baseUrl of urls) {
+                try {
+                    const response = await fetch(baseUrl, {
+                        method: 'GET',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    
+                    if (response.ok) {
+                        html += `<div class="status success">✅ ${baseUrl} - Working!</div>`;
+                    } else {
+                        html += `<div class="status error">❌ ${baseUrl} - Status ${response.status}</div>`;
+                    }
+                } catch (error) {
+                    html += `<div class="status error">❌ ${baseUrl} - ${error.message}</div>`;
+                }
+            }
+
+            result.innerHTML = html;
+        }
+
+        // Auto-test on page load
+        window.onload = function() {
+            console.log('Petzy Backend Connection Test loaded');
+            console.log('Click the test buttons to check your backend connection');
+        };
+    </script>
+</body>
+</html>

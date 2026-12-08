@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Petzy | Profile</title>
+    <style>
+        .profile-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 20px;
+        }
+        
+        .profile-header {
+            background: var(--primary-color, #dcd7f8);
+            color: var(--text-dark, #3f3b57);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--text-dark, #3f3b57);
+        }
+        
+        .profile-info h1 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+            color: var(--text-dark, #3f3b57);
+        }
+        
+        .profile-info p {
+            margin: 5px 0;
+            color: var(--text-light, #908ca3);
+        }
+        
+        .profile-badge {
+            display: inline-block;
+            background: rgba(63, 59, 87, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+            color: var(--text-dark, #3f3b57);
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .profile-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .profile-section h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .booking-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--text-dark, #3f3b57);
+        }
+        
+        .booking-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--text-dark, #3f3b57);
+        }
+        
+        .booking-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .booking-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--text-dark, #3f3b57);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--text-light, #908ca3);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--primary-color, #dcd7f8);
+            color: var(--text-dark, #3f3b57);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            margin: 0;
+            font-size: 36px;
+            color: var(--text-dark, #3f3b57);
+        }
+        
+        .stat-card p {
+            margin: 10px 0 0 0;
+            color: var(--text-light, #908ca3);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dark, #3f3b57);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="/index.html">Petzy</a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="/index.html#home">Home</a></li>
+            <li><a href="/index.html#about">About</a></li>
+            <li><a href="/index.html#service">Services</a></li>
+            <li><a href="/index.html#contact">Contact</a></li>
+            <li><a href="/profile">Profile</a></li>
+        </ul>
+    </nav>
+
+    <div class="profile-container">
+        <div id="loadingState" class="loading">
+            <i class="ri-loader-4-line" style="font-size: 48px; animation: spin 1s linear infinite;"></i>
+            <p>Loading profile...</p>
+        </div>
+
+        <div id="profileContent" style="display: none;">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="ri-user-line"></i>
+                </div>
+                <div class="profile-info">
+                    <h1 id="userName">User Name</h1>
+                    <p><i class="ri-mail-line"></i> <span id="userEmail">email@example.com</span></p>
+                    <span class="profile-badge" id="userRole">User</span>
+                </div>
+            </div>
+
+            <!-- ===== ADMIN DASHBOARD ===== -->
+            <div id="adminDashboard" style="display:none;">
+                <style>
+                    .admin-tabs { display:flex; gap:10px; margin-bottom:25px; flex-wrap:wrap; }
+                    .admin-tab {
+                        padding:10px 22px; border:none; border-radius:8px; cursor:pointer;
+                        font-size:14px; font-weight:600; background:#f0eeff; color:var(--text-dark,#3f3b57);
+                        transition:all 0.2s; display:flex; align-items:center; gap:7px;
+                    }
+                    .admin-tab.active { background:var(--text-dark,#3f3b57); color:white; }
+                    .admin-tab:hover:not(.active) { background:var(--primary-color,#dcd7f8); }
+                    .admin-panel { display:none; }
+                    .admin-panel.active { display:block; }
+                    .admin-booking-card {
+                        background:#f8f9fa; padding:18px 20px; border-radius:10px;
+                        margin-bottom:12px; border-left:4px solid var(--text-dark,#3f3b57);
+                        display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+                    }
+                    .admin-booking-card .info h4 { margin:0 0 4px; color:var(--text-dark,#3f3b57); }
+                    .admin-booking-card .info p { margin:2px 0; color:#666; font-size:13px; }
+                    .btn-approve { background:#198754; color:white; border:none; padding:8px 16px; border-radius:7px; cursor:pointer; font-size:13px; font-weight:600; }
+                    .btn-approve:hover { background:#157347; }
+                    .btn-reject { background:#dc3545; color:white; border:none; padding:8px 16px; border-radius:7px; cursor:pointer; font-size:13px; font-weight:600; }
+                    .btn-reject:hover { background:#bb2d3b; }
+                </style>
+
+                <!-- Stats Row -->
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px;">
+                    <h3 style="color:var(--text-dark,#3f3b57);margin:0;"><i class="ri-dashboard-line"></i> Dashboard Overview</h3>
+                    <button class="btn btn-primary" onclick="loadAdminStats()" style="padding:6px 14px;font-size:13px;">
+                        <i class="ri-refresh-line"></i> Refresh Stats
+                    </button>
+                </div>
+                <div class="admin-stats" style="margin-bottom:25px;">
+                    <div class="stat-card">
+                        <h3 id="totalPets">0</h3>
+                        <p>Total Pets</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalBookings">0</h3>
+                        <p>Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalAdoptions">0</h3>
+                        <p>Pending Adoption Requests</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalNewsletters">0</h3>
+                        <p>Newsletter Subscribers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalContacts">0</h3>
+                        <p>Contact Messages</p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('adoptions', this)">
+                        <i class="ri-heart-line"></i> Adoption Requests
+                    </button>
+                    <button class="admin-tab" onclick="switchAdminTab('bookings', this)">
+                        <i class="ri-calendar-check-line"></i> Bookings
+                    </button>
+                    <button class="admin-tab" onclick="switchAdminTab('contacts', this)">
+                        <i class="ri-message-3-line"></i> Contact Messages
+                    </button>
+                    <button class="admin-tab" onclick="switchAdminTab('newsletters', this)">
+                        <i class="ri-mail-line"></i> Newsletter Subscribers
+                    </button>
+                    <button class="admin-tab" onclick="switchAdminTab('addpet', this)">
+                        <i class="ri-add-circle-line"></i> Add Pet
+                    </button>
+                    <button class="admin-tab" onclick="switchAdminTab('allpets', this)">
+                        <i class="ri-bear-smile-line"></i> All Pets
+                    </button>
+                </div>
+
+                <!-- Adoptions Panel -->
+                <div id="adminPanel-adoptions" class="admin-panel active profile-section">
+                    <h2 style="margin-bottom:20px;"><i class="ri-heart-line"></i> Adoption Requests</h2>
+                    <div id="adminAdoptionsList"></div>
+                </div>
+
+                <!-- Bookings Panel -->
+                <div id="adminPanel-bookings" class="admin-panel profile-section">
+                    <h2 style="margin-bottom:20px;"><i class="ri-calendar-check-line"></i> All Bookings</h2>
+                    <div id="adminBookingsList"></div>
+                </div>
+
+                <!-- Contact Messages Panel -->
+                <div id="adminPanel-contacts" class="admin-panel profile-section">
+                    <h2 style="margin-bottom:20px;"><i class="ri-message-3-line"></i> Contact Messages</h2>
+                    <div id="adminContactsList"></div>
+                </div>
+
+                <!-- Newsletter Subscribers Panel -->
+                <div id="adminPanel-newsletters" class="admin-panel profile-section">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+                        <h2 style="margin:0;"><i class="ri-mail-line"></i> Newsletter Subscribers</h2>
+                        <button class="btn btn-primary" onclick="exportNewslettersCSV()" style="padding:8px 18px;font-size:14px;">
+                            <i class="ri-download-line"></i> Export to CSV
+                        </button>
+                    </div>
+                    <div id="adminNewslettersList"></div>
+                </div>
+
+                <!-- Add Pet Panel -->
+                <div id="adminPanel-addpet" class="admin-panel profile-section">
+                    <h2 style="margin-bottom:20px;"><i class="ri-add-circle-line"></i> Add a Pet Listing</h2>
+                    <form id="adminAddPetForm">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Pet Name *</label>
+                                <input type="text" id="adminPetName" required placeholder="e.g. Buddy" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Species *</label>
+                                <select id="adminPetSpecies" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                                    <option value="">Select species</option>
+                                    <option value="Dog">Dog</option>
+                                    <option value="Cat">Cat</option>
+                                    <option value="Bird">Bird</option>
+                                    <option value="Rabbit">Rabbit</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Breed *</label>
+                                <input type="text" id="adminPetBreed" required placeholder="e.g. Golden Retriever" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Age (years) *</label>
+                                <input type="number" id="adminPetAge" required min="0" max="30" placeholder="e.g. 2" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Gender *</label>
+                                <select id="adminPetGender" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Status</label>
+                                <select id="adminPetStatus" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                                    <option value="available">Available</option>
+                                    <option value="adopted">Adopted</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Location *</label>
+                                <input type="text" id="adminPetLocation" required placeholder="e.g. Delhi, India" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            </div>
+                        </div>
+                        <div style="margin-top:15px;">
+                            <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Description</label>
+                            <textarea id="adminPetDescription" rows="3" placeholder="Describe the pet's personality, habits, needs..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;resize:vertical;"></textarea>
+                        </div>
+                        <div style="margin-top:15px;">
+                            <label style="display:block;margin-bottom:8px;color:var(--text-dark,#3f3b57);font-weight:500;">Pet Photos (up to 4)</label>
+                            <div id="adminImageUploadArea" onclick="document.getElementById('adminPetImageInput').click()" style="border:2px dashed #dcd7f8;border-radius:10px;padding:25px;text-align:center;cursor:pointer;background:#fafafa;">
+                                <i class="ri-image-add-line" style="font-size:36px;color:var(--text-light,#908ca3);"></i>
+                                <p style="color:var(--text-light,#908ca3);margin-top:6px;">Click to upload photos</p>
+                                <p style="color:#bbb;font-size:12px;">JPG, PNG up to 5MB each • Max 4 photos</p>
+                            </div>
+                            <div id="adminImagePreviews" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;"></div>
+                            <input type="file" id="adminPetImageInput" accept="image/*" multiple style="display:none;">
+                        </div>
+                        <div id="adminPetFormMsg" style="margin-top:10px;font-size:14px;font-weight:bold;"></div>
+                        <button type="submit" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center;">
+                            <i class="ri-check-line"></i> Add Pet Listing
+                        </button>
+                    </form>
+                </div>
+
+                <!-- All Pets Panel -->
+                <div id="adminPanel-allpets" class="admin-panel profile-section">
+                    <h2 style="margin-bottom:20px;"><i class="ri-bear-smile-line"></i> All Pet Listings</h2>
+                    <div id="adminAllPetsList"></div>
+                </div>
+
+                <!-- Admin logout -->
+                <div style="margin-top:20px; text-align:right;">
+                    <button class="btn btn-secondary" onclick="logout()"><i class="ri-logout-box-line"></i> Logout</button>
+                </div>
+            </div>
+
+            <!-- ===== USER DASHBOARD ===== -->
+            <div id="userDashboard" style="display:none;">
+                <div class="profile-content">
+                    <!-- My Listed Pets Section -->
+                    <div class="profile-section">
+                        <h2>
+                            <i class="ri-bear-smile-line"></i>
+                            My Listed Pets
+                            <button class="btn btn-primary" style="margin-left: auto; padding: 8px 18px; font-size: 14px;" onclick="openAddPetModal()">
+                                <i class="ri-add-line"></i> List a Pet
+                            </button>
+                        </h2>
+                        <div id="myPetsList"></div>
+                    </div>
+
+                    <!-- My Adoption Requests -->
+                    <div class="profile-section">
+                        <h2><i class="ri-heart-line"></i> My Adoption Requests</h2>
+                        <div id="myAdoptionsList"></div>
+                    </div>
+
+                    <!-- My Bookings Section -->
+                    <div class="profile-section">
+                        <h2><i class="ri-calendar-line"></i> My Bookings</h2>
+                        <div id="bookingsList"></div>
+                    </div>
+
+                    <!-- Account Actions -->
+                    <div class="profile-section">
+                        <h2><i class="ri-settings-line"></i> Account Settings</h2>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="window.location.href='/index.html#service'">
+                                <i class="ri-add-line"></i> Book a Service
+                            </button>
+                            <button class="btn btn-secondary" onclick="logout()">
+                                <i class="ri-logout-box-line"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Pet Modal -->
+    <div id="editPetModal" style="display:none; position:fixed; z-index:1001; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); overflow-y:auto;">
+        <div style="background:white; margin:60px auto; padding:40px; max-width:600px; border-radius:15px; position:relative;">
+            <h2 style="color:var(--text-dark,#3f3b57); margin-bottom:25px;"><i class="ri-edit-line"></i> Edit Pet Listing</h2>
+            <form id="editPetForm">
+                <input type="hidden" id="editPetId">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                    <div>
+                        <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Pet Name</label>
+                        <input type="text" id="editPetName" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                    </div>
+                    <div>
+                        <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Species</label>
+                        <select id="editPetSpecies" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Bird">Bird</option>
+                            <option value="Rabbit">Rabbit</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Breed</label>
+                        <input type="text" id="editPetBreed" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                    </div>
+                    <div>
+                        <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Age (years)</label>
+                        <input type="number" id="editPetAge" min="0" max="30" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                    </div>
+                    <div>
+                        <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Gender</label>
+                        <select id="editPetGender" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Status</label>
+                        <select id="editPetStatus" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;">
+                            <option value="available">Available</option>
+                            <option value="adopted">Adopted</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top:15px;">
+                    <label style="display:block;margin-bottom:5px;color:var(--text-dark,#3f3b57);font-weight:500;">Description</label>
+                    <textarea id="editPetDescription" rows="3" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:15px;resize:vertical;"></textarea>
+                </div>
+                <div id="editFormMessage" style="margin-top:10px;font-size:14px;font-weight:bold;"></div>
+                <div style="display:flex;gap:10px;margin-top:20px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;"><i class="ri-check-line"></i> Save Changes</button>
+                    <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Pet Modal -->
+    <div id="addPetModal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); overflow-y:auto;">
+        <div style="background:white; margin:60px auto; padding:40px; max-width:600px; border-radius:15px; position:relative;">
+            <h2 style="color: var(--text-dark, #3f3b57); margin-bottom: 25px;">
+                <i class="ri-bear-smile-line"></i> List Your Pet for Adoption
+            </h2>
+            <form id="addPetForm">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Pet Name *</label>
+                        <input type="text" id="petName" placeholder="e.g. Buddy" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Species *</label>
+                        <select id="petSpecies" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                            <option value="">Select species</option>
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Bird">Bird</option>
+                            <option value="Rabbit">Rabbit</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Breed *</label>
+                        <input type="text" id="petBreed" placeholder="e.g. Golden Retriever" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Age (years) *</label>
+                        <input type="number" id="petAge" placeholder="e.g. 2" min="0" max="30" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Gender *</label>
+                        <select id="petGender" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Status</label>
+                        <select id="petStatus" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                            <option value="available">Available</option>
+                            <option value="adopted">Adopted</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Location *</label>
+                        <input type="text" id="petLocation" placeholder="e.g. Mumbai, India" required style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px;">
+                    </div>
+                </div>
+                <div style="margin-top:15px;">
+                    <label style="display:block; margin-bottom:5px; color:var(--text-dark,#3f3b57); font-weight:500;">Description</label>
+                    <textarea id="petDescription" placeholder="Tell us about your pet's personality, habits, and what kind of home they need..." rows="4" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:15px; resize:vertical;"></textarea>
+                </div>
+                <div style="margin-top:15px;">
+                    <label style="display:block; margin-bottom:8px; color:var(--text-dark,#3f3b57); font-weight:500;">Pet Photos (up to 4)</label>
+                    <div id="imageUploadArea" onclick="document.getElementById('petImageInput').click()" style="border:2px dashed #dcd7f8; border-radius:10px; padding:30px; text-align:center; cursor:pointer; transition:all 0.3s; background:#fafafa;">
+                        <div id="imagePlaceholder">
+                            <i class="ri-image-add-line" style="font-size:40px; color:var(--text-light,#908ca3);"></i>
+                            <p style="color:var(--text-light,#908ca3); margin-top:8px;">Click to upload photos</p>
+                            <p style="color:#bbb; font-size:12px;">JPG, PNG up to 5MB each • Max 4 photos</p>
+                        </div>
+                    </div>
+                    <div id="imagePreviews" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;"></div>
+                    <input type="file" id="petImageInput" accept="image/*" multiple style="display:none;">
+                </div>
+                <div id="petFormMessage" style="margin-top:10px; font-size:14px; font-weight:bold;"></div>
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                        <i class="ri-check-line"></i> Submit Listing
+                    </button>
+                    <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeAddPetModal()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="section__container footer__container">
+            <div class="footer__col">
+                <div class="footer__logo">
+                    <a href="#">Petzy</a>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4>Company</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Address</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Bangalore, India</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            Copyright © 2026 Petzy. All rights reserved.
+        </div>
+    </footer>
+
+    <style>
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script src="api.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!AuthAPI.isAuthenticated()) {
+            window.location.href = '/login';
+        }
+
+        const userName = localStorage.getItem('userName');
+        const userEmail = localStorage.getItem('userEmail');
+        const userRole = localStorage.getItem('userRole') || 'user';
+
+        // Load profile data
+        async function loadProfile() {
+            try {
+                // Update profile header
+                document.getElementById('userName').textContent = userName;
+                document.getElementById('userEmail').textContent = userEmail;
+                document.getElementById('userRole').textContent = userRole === 'admin' ? 'Administrator' : 'User';
+
+                // Try to load bookings
+                if (userRole !== 'admin') {
+                    try {
+                        const bookings = await BookingsAPI.getMyBookings();
+                        displayBookings(bookings);
+                    } catch (bookingError) {
+                        displayBookings([]);
+                    }
+                    await loadMyPets();
+                    await loadMyAdoptions();
+                }
+
+                // Show correct dashboard based on role
+                if (userRole === 'admin') {
+                    document.getElementById('adminDashboard').style.display = 'block';
+                    document.getElementById('userDashboard').style.display = 'none';
+                    try {
+                        await loadAdminStats();
+                        await loadAdminAllPets();
+                    } catch (adminError) {
+                        console.log('Error loading admin data:', adminError);
+                    }
+                } else {
+                    document.getElementById('userDashboard').style.display = 'block';
+                    document.getElementById('adminDashboard').style.display = 'none';
+                }
+
+                // Show content
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('profileContent').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                // Still show the profile even if there's an error
+                document.getElementById('userName').textContent = userName;
+                document.getElementById('userEmail').textContent = userEmail;
+                document.getElementById('userRole').textContent = userRole === 'admin' ? 'Administrator' : 'User';
+                displayBookings([]);
+
+                if (userRole === 'admin') {
+                    document.getElementById('adminDashboard').style.display = 'block';
+                    document.getElementById('userDashboard').style.display = 'none';
+                } else {
+                    document.getElementById('userDashboard').style.display = 'block';
+                    document.getElementById('adminDashboard').style.display = 'none';
+                }
+
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('profileContent').style.display = 'block';
+            }
+        }
+
+        function displayBookings(bookings) {
+            const bookingsList = document.getElementById('bookingsList');
+            
+            if (bookings.length === 0) {
+                bookingsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="ri-calendar-line"></i>
+                        <p>No bookings yet</p>
+                        <button class="btn btn-primary" onclick="window.location.href='/index.html#service'">
+                            Book Your First Service
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            bookingsList.innerHTML = bookings.map(booking => {
+                const statusClass = booking.status === 'pending' ? 'pending' : 
+                                   booking.status === 'confirmed' ? 'confirmed' : 'rejected';
+                return `
+                <div class="booking-card">
+                    <h3>${booking.service}</h3>
+                    <span class="status-badge status-${statusClass}">${booking.status.toUpperCase()}</span>
+                    <div class="booking-info">
+                        <div class="booking-info-item">
+                            <i class="ri-calendar-line"></i>
+                            <span>${booking.date}</span>
+                        </div>
+                        <div class="booking-info-item">
+                            <i class="ri-time-line"></i>
+                            <span>${booking.time}</span>
+                        </div>
+                        ${booking.pet_name ? `
+                        <div class="booking-info-item">
+                            <i class="ri-bear-smile-line"></i>
+                            <span>${booking.pet_name}${booking.pet_type ? ` (${booking.pet_type})` : ''}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    ${booking.notes ? `<p style="margin-top: 10px; color: #666;"><i class="ri-file-text-line"></i> ${booking.notes}</p>` : ''}
+                    ${booking.status === 'pending' ? `
+                    <button class="btn btn-danger" style="margin-top: 15px;" onclick="cancelBooking('${booking._id}')">
+                        <i class="ri-close-line"></i>
+                        Cancel Booking
+                    </button>
+                    ` : ''}
+                </div>
+            `}).join('');
+        }
+
+        async function loadAdminStats() {
+            try {
+                const pets = await PetsAPI.getAll();
+                document.getElementById('totalPets').textContent = pets.length;
+                try {
+                    const allBookings = await AdminAPI.getAllBookings();
+                    document.getElementById('totalBookings').textContent = allBookings.length;
+                    displayAdminBookings(allBookings);
+                } catch (e) { document.getElementById('totalBookings').textContent = '0'; }
+                try {
+                    const allContacts = await AdminAPI.getAllContacts();
+                    document.getElementById('totalContacts').textContent = allContacts.length;
+                    displayAdminContacts(allContacts);
+                } catch (e) { document.getElementById('totalContacts').textContent = '0'; }
+                try {
+                    const allAdoptions = await AdminAPI.getAllAdoptions();
+                    // Count only pending adoption requests
+                    const pendingAdoptions = allAdoptions.filter(a => a.status === 'pending');
+                    document.getElementById('totalAdoptions').textContent = pendingAdoptions.length;
+                    displayAdminAdoptions(allAdoptions);
+                } catch (e) { console.log('adoptions error', e); }
+                try {
+                    const allNewsletters = await AdminAPI.getAllNewsletters();
+                    document.getElementById('totalNewsletters').textContent = allNewsletters.length;
+                    displayAdminNewsletters(allNewsletters);
+                } catch (e) { 
+                    console.log('newsletters error', e);
+                    document.getElementById('totalNewsletters').textContent = '0'; 
+                }
+            } catch (error) {
+                console.error('Error loading admin stats:', error);
+            }
+        }
+
+        function displayAdminBookings(bookings) {
+            const container = document.getElementById('adminBookingsList');
+            if (!bookings.length) {
+                container.innerHTML = '<div class="empty-state"><i class="ri-calendar-line"></i><p>No bookings yet</p></div>';
+                return;
+            }
+            container.innerHTML = bookings.map(b => {
+                const statusColor = b.status === 'pending' ? 'pending' : b.status === 'confirmed' ? 'confirmed' : 'rejected';
+                const petInfo = b.pet_name ? `<i class="ri-bear-smile-line"></i> ${b.pet_name}${b.pet_type ? ` (${b.pet_type})` : ''}` : '';
+                return `
+                <div class="admin-booking-card">
+                    <div class="info" style="flex:1;">
+                        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+                            <h4>${b.service}</h4>
+                            <span class="status-badge status-${statusColor}">${b.status.toUpperCase()}</span>
+                        </div>
+                        <p><i class="ri-user-line"></i> ${b.user_name} &nbsp;|&nbsp; <i class="ri-mail-line"></i> ${b.user_email}</p>
+                        <p><i class="ri-calendar-line"></i> ${b.date} at ${b.time} ${petInfo ? `&nbsp;|&nbsp; ${petInfo}` : ''}</p>
+                        ${b.notes ? `<p style="margin-top:6px;color:#666;font-size:13px;"><i class="ri-file-text-line"></i> ${b.notes}</p>` : ''}
+                        ${b.status === 'pending' ? `
+                        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                            <button class="btn-approve" onclick="updateBookingStatus('${b._id}', 'confirmed')">
+                                <i class="ri-check-line"></i> Confirm
+                            </button>
+                            <button class="btn-reject" onclick="updateBookingStatus('${b._id}', 'cancelled')">
+                                <i class="ri-close-line"></i> Cancel
+                            </button>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        async function updateBookingStatus(bookingId, status) {
+            try {
+                await AdminAPI.updateBookingStatus(bookingId, status);
+                const allBookings = await AdminAPI.getAllBookings();
+                displayAdminBookings(allBookings);
+                document.getElementById('totalBookings').textContent = allBookings.length;
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        function displayAdminContacts(contacts) {
+            const container = document.getElementById('adminContactsList');
+            if (!contacts.length) {
+                container.innerHTML = '<div class="empty-state"><i class="ri-message-3-line"></i><p>No contact messages yet</p></div>';
+                return;
+            }
+            container.innerHTML = contacts.map(c => {
+                const date = new Date(c.created_at);
+                const formattedDate = date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                const statusColor = c.status === 'new' ? 'pending' : c.status === 'read' ? 'confirmed' : 'rejected';
+                return `
+                <div class="admin-booking-card">
+                    <div class="info" style="flex:1;">
+                        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
+                            <h4><i class="ri-user-line"></i> ${c.name}</h4>
+                            <span class="status-badge status-${statusColor}" style="font-size:11px;">${c.status.toUpperCase()}</span>
+                        </div>
+                        <p style="color:var(--text-light,#908ca3);font-size:13px;margin-bottom:6px;">
+                            <i class="ri-mail-line"></i> ${c.email} &nbsp;|&nbsp; <i class="ri-calendar-line"></i> ${formattedDate}
+                        </p>
+                        <p style="background:#f8f9fa;padding:10px;border-radius:6px;color:#333;font-size:14px;margin-top:8px;">
+                            <i class="ri-message-3-line"></i> "${c.message}"
+                        </p>
+                        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                            ${c.status === 'new' ? `<button class="btn-approve" style="font-size:12px;padding:6px 12px;" onclick="markContactAsRead('${c._id}')"><i class="ri-check-line"></i> Mark as Read</button>` : ''}
+                            <button class="btn-reject" style="font-size:12px;padding:6px 12px;" onclick="deleteContactMessage('${c._id}', '${c.name}')"><i class="ri-delete-bin-line"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        async function markContactAsRead(contactId) {
+            try {
+                await AdminAPI.updateContactStatus(contactId, 'read');
+                const allContacts = await AdminAPI.getAllContacts();
+                displayAdminContacts(allContacts);
+                document.getElementById('totalContacts').textContent = allContacts.length;
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        async function deleteContactMessage(contactId, name) {
+            if (!confirm(`Delete message from ${name}?`)) return;
+            try {
+                await AdminAPI.deleteContact(contactId);
+                const allContacts = await AdminAPI.getAllContacts();
+                document.getElementById('totalContacts').textContent = allContacts.length;
+                displayAdminContacts(allContacts);
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        function displayAdminNewsletters(newsletters) {
+            const container = document.getElementById('adminNewslettersList');
+            if (!newsletters.length) {
+                container.innerHTML = '<div class="empty-state"><i class="ri-mail-line"></i><p>No newsletter subscribers yet</p></div>';
+                return;
+            }
+            container.innerHTML = newsletters.map(n => {
+                const date = new Date(n.subscribed_at);
+                const formattedDate = date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                return `
+                <div class="admin-booking-card">
+                    <div class="info">
+                        <h4><i class="ri-mail-line"></i> ${n.email}</h4>
+                        <p style="color:var(--text-light,#908ca3);font-size:13px;">
+                            <i class="ri-calendar-line"></i> Subscribed: ${formattedDate}
+                        </p>
+                    </div>
+                    <button class="btn-reject" onclick="deleteNewsletterSubscriber('${n._id}', '${n.email}')">
+                        <i class="ri-delete-bin-line"></i> Remove
+                    </button>
+                </div>
+            `}).join('');
+        }
+
+        async function deleteNewsletterSubscriber(id, email) {
+            if (!confirm(`Remove ${email} from newsletter subscribers?`)) return;
+            try {
+                await AdminAPI.deleteNewsletter(id);
+                const allNewsletters = await AdminAPI.getAllNewsletters();
+                document.getElementById('totalNewsletters').textContent = allNewsletters.length;
+                displayAdminNewsletters(allNewsletters);
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        async function loadAdminAllPets() {
+            try {
+                const allPets = await PetsAPI.getAll();
+                const container = document.getElementById('adminAllPetsList');
+                if (!allPets.length) {
+                    container.innerHTML = '<div class="empty-state"><i class="ri-bear-smile-line"></i><p>No pets listed yet</p></div>';
+                    return;
+                }
+                container.innerHTML = allPets.map(pet => `
+                    <div class="admin-booking-card">
+                        <div class="info">
+                            <h4>${pet.name} <small style="font-weight:normal;color:var(--text-light,#908ca3);">${pet.species} • ${pet.breed}</small></h4>
+                            <p>${pet.age} yrs • ${pet.gender} &nbsp;|&nbsp; Listed by: ${pet.owner_name || 'Admin'}</p>
+                        </div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <span class="status-badge status-${pet.status === 'available' ? 'confirmed' : pet.status === 'pending' ? 'pending' : 'rejected'}">${pet.status.toUpperCase()}</span>
+                            <select onchange="changeAdminPetStatus('${pet._id}', this.value, '${pet.name}')" style="padding:6px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;cursor:pointer;">
+                                <option value="">Change Status</option>
+                                <option value="available">Available</option>
+                                <option value="pending">Pending</option>
+                                <option value="adopted">Adopted</option>
+                            </select>
+                            <button class="btn-reject" onclick="adminDeletePet('${pet._id}', '${pet.name}')"><i class="ri-delete-bin-line"></i> Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.error('Error loading all pets:', e);
+            }
+        }
+
+        async function changeAdminPetStatus(petId, newStatus, petName) {
+            if (!newStatus) return; // User selected "Change Status" placeholder
+            
+            if (!confirm(`Change ${petName}'s status to "${newStatus}"?`)) {
+                // Reset dropdown
+                await loadAdminAllPets();
+                return;
+            }
+
+            try {
+                await PetsAPI.update(petId, { status: newStatus });
+                await loadAdminAllPets();
+                const allPets = await PetsAPI.getAll();
+                document.getElementById('totalPets').textContent = allPets.length;
+                
+                // Show success message
+                alert(`✓ ${petName} is now marked as ${newStatus}!`);
+            } catch (e) {
+                alert('Error: ' + e.message);
+                await loadAdminAllPets();
+            }
+        }
+
+        async function adminDeletePet(petId, petName) {
+            if (!confirm(`Delete listing for ${petName}?`)) return;
+            try {
+                await PetsAPI.delete(petId);
+                await loadAdminAllPets();
+                const pets = await PetsAPI.getAll();
+                document.getElementById('totalPets').textContent = pets.length;
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('adminPanel-' + tab).classList.add('active');
+            btn.classList.add('active');
+            if (tab === 'allpets') loadAdminAllPets();
+            if (tab === 'newsletters') loadAdminNewsletters();
+            if (tab === 'contacts') loadAdminContacts();
+        }
+
+        async function loadAdminContacts() {
+            try {
+                const allContacts = await AdminAPI.getAllContacts();
+                displayAdminContacts(allContacts);
+            } catch (e) {
+                console.error('Error loading contacts:', e);
+            }
+        }
+
+        async function loadAdminNewsletters() {
+            try {
+                const allNewsletters = await AdminAPI.getAllNewsletters();
+                displayAdminNewsletters(allNewsletters);
+            } catch (e) {
+                console.error('Error loading newsletters:', e);
+            }
+        }
+
+        async function exportNewslettersCSV() {
+            try {
+                const newsletters = await AdminAPI.getAllNewsletters();
+                if (!newsletters.length) {
+                    alert('No subscribers to export');
+                    return;
+                }
+
+                // Create CSV content
+                let csv = 'Email,Subscribed Date,Status\n';
+                newsletters.forEach(n => {
+                    const date = new Date(n.subscribed_at).toLocaleString('en-US');
+                    const status = n.active ? 'Active' : 'Inactive';
+                    csv += `"${n.email}","${date}","${status}"\n`;
+                });
+
+                // Create download link
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                const timestamp = new Date().toISOString().split('T')[0];
+                
+                link.setAttribute('href', url);
+                link.setAttribute('download', `petzy_newsletter_subscribers_${timestamp}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (e) {
+                alert('Error exporting: ' + e.message);
+            }
+        }
+
+        function displayAdminAdoptions(adoptions) {
+            const container = document.getElementById('adminAdoptionsList');
+            if (!adoptions.length) {
+                container.innerHTML = '<div class="empty-state"><i class="ri-heart-line"></i><p>No adoption requests yet</p></div>';
+                return;
+            }
+            container.innerHTML = adoptions.map(a => `
+                <div class="booking-card">
+                    <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h3>${a.pet_name} <small style="font-weight:normal; color:var(--text-light,#908ca3);">(${a.pet_breed})</small></h3>
+                            <p style="color:var(--text-light,#908ca3);">
+                                <i class="ri-user-line"></i> ${a.user_name} &nbsp;|&nbsp;
+                                <i class="ri-mail-line"></i> ${a.user_email}
+                            </p>
+                            ${a.message ? `<p style="margin-top:8px; color:#666;"><i class="ri-chat-1-line"></i> "${a.message}"</p>` : ''}
+                        </div>
+                        <span class="status-badge status-${a.status === 'pending' ? 'pending' : a.status === 'approved' ? 'confirmed' : 'rejected'}">
+                            ${a.status.toUpperCase()}
+                        </span>
+                    </div>
+                    ${a.status === 'pending' ? `
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button class="btn btn-primary" style="flex:1;" onclick="updateAdoption('${a._id}', 'approved')">
+                            <i class="ri-check-line"></i> Approve
+                        </button>
+                        <button class="btn btn-danger" style="flex:1;" onclick="updateAdoption('${a._id}', 'rejected')">
+                            <i class="ri-close-line"></i> Reject
+                        </button>
+                    </div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        async function updateAdoption(adoptionId, status) {
+            try {
+                await AdminAPI.updateAdoptionStatus(adoptionId, status);
+                const allAdoptions = await AdminAPI.getAllAdoptions();
+                displayAdminAdoptions(allAdoptions);
+                // Count only pending adoption requests
+                const pendingAdoptions = allAdoptions.filter(a => a.status === 'pending');
+                document.getElementById('totalAdoptions').textContent = pendingAdoptions.length;
+                // Refresh pet count since status changed
+                const allPets = await PetsAPI.getAll();
+                document.getElementById('totalPets').textContent = allPets.length;
+            } catch (e) {
+                alert('Error updating adoption: ' + e.message);
+            }
+        }
+
+        async function loadMyAdoptions() {
+            try {
+                const adoptions = await AdoptionAPI.getMine();
+                const container = document.getElementById('myAdoptionsList');
+                if (!adoptions.length) {
+                    container.innerHTML = `<div class="empty-state"><i class="ri-heart-line"></i><p>No adoption requests yet</p></div>`;
+                    return;
+                }
+                container.innerHTML = adoptions.map(a => `
+                    <div class="booking-card">
+                        <div style="display:flex; justify-content:space-between; align-items:start;">
+                            <div>
+                                <h3>${a.pet_name}</h3>
+                                <p style="color:var(--text-light,#908ca3);">${a.pet_breed}</p>
+                                ${a.message ? `<p style="margin-top:8px; color:#666;">"${a.message}"</p>` : ''}
+                            </div>
+                            <span class="status-badge status-${a.status === 'pending' ? 'pending' : a.status === 'approved' ? 'confirmed' : 'rejected'}">
+                                ${a.status === 'pending' ? 'PENDING REVIEW' : a.status === 'approved' ? 'APPROVED ✓' : 'REJECTED'}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                document.getElementById('myAdoptionsList').innerHTML = '<div class="empty-state"><i class="ri-heart-line"></i><p>No adoption requests yet</p></div>';
+            }
+        }
+
+        async function cancelBooking(bookingId) {
+            if (!confirm('Are you sure you want to cancel this booking?')) {
+                return;
+            }
+
+            try {
+                await BookingsAPI.cancel(bookingId);
+                alert('Booking cancelled successfully');
+                loadProfile(); // Reload profile
+            } catch (error) {
+                alert('Error cancelling booking: ' + error.message);
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                AuthAPI.logout();
+                window.location.href = '/login';
+            }
+        }
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById("menu-btn");
+        const navLinks = document.getElementById("nav-links");
+        const menuBtnIcon = menuBtn.querySelector("i");
+
+        menuBtn.addEventListener("click", (e) => {
+            navLinks.classList.toggle("open");
+            const isOpen = navLinks.classList.contains("open");
+            menuBtnIcon.setAttribute("class", isOpen ? "ri-close-line" : "ri-menu-line");
+        });
+
+        // Load profile on page load
+        loadProfile();
+
+        // ==================== MY PETS ====================
+
+        async function loadMyPets() {
+            try {
+                const myPets = await PetsAPI.getMyPets();
+                displayMyPets(myPets);
+            } catch (e) {
+                displayMyPets([]);
+            }
+        }
+
+        function displayMyPets(pets) {
+            const container = document.getElementById('myPetsList');
+            if (pets.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="ri-bear-smile-line"></i>
+                        <p>You haven't listed any pets yet</p>
+                        <button class="btn btn-primary" onclick="openAddPetModal()">
+                            <i class="ri-add-line"></i> List Your First Pet
+                        </button>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = pets.map(pet => `
+                <div class="booking-card">
+                    <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h3>${pet.name}</h3>
+                            <p style="color:var(--text-light,#908ca3);">${pet.breed} • ${pet.species} • ${pet.age} yrs • ${pet.gender}</p>
+                            <p style="margin-top:8px; color:#666;">${pet.description || ''}</p>
+                            ${pet.images && pet.images.length > 1 ? `<p style="color:var(--text-light);font-size:13px;margin-top:5px;"><i class="ri-image-line"></i> ${pet.images.length} photos</p>` : ''}
+                        </div>
+                        <span class="status-badge status-${pet.status}">${pet.status.toUpperCase()}</span>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+                        <button class="btn btn-primary" style="flex:1;" onclick="openEditModal(${JSON.stringify(pet).replace(/"/g, '&quot;')})">
+                            <i class="ri-edit-line"></i> Edit
+                        </button>
+                        <button class="btn btn-danger" style="flex:1;" onclick="deleteMyPet('${pet._id}', '${pet.name}')">
+                            <i class="ri-delete-bin-line"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteMyPet(petId, petName) {
+            if (!confirm(`Remove listing for ${petName}?`)) return;
+            try {
+                await PetsAPI.delete(petId);
+                await loadMyPets();
+            } catch (e) {
+                alert('Error removing listing: ' + e.message);
+            }
+        }
+
+        function openAddPetModal() {
+            document.getElementById('addPetModal').style.display = 'block';
+        }
+
+        function closeAddPetModal() {
+            document.getElementById('addPetModal').style.display = 'none';
+            document.getElementById('addPetForm').reset();
+            document.getElementById('petFormMessage').textContent = '';
+        }
+
+        document.getElementById('addPetForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('petFormMessage');
+
+            const petData = {
+                name: document.getElementById('petName').value,
+                species: document.getElementById('petSpecies').value,
+                breed: document.getElementById('petBreed').value,
+                age: parseInt(document.getElementById('petAge').value),
+                gender: document.getElementById('petGender').value,
+                status: document.getElementById('petStatus').value,
+                location: document.getElementById('petLocation').value,
+                description: document.getElementById('petDescription').value,
+                image: uploadedImages[0] || '',
+                images: uploadedImages
+            };
+
+            try {
+                await PetsAPI.create(petData);
+                msg.style.color = 'green';
+                msg.textContent = 'Pet listed successfully!';
+                uploadedImages = [];
+                renderImagePreviews();
+                setTimeout(() => { closeAddPetModal(); loadMyPets(); }, 1000);
+            } catch (error) {
+                msg.style.color = 'red';
+                msg.textContent = error.message || 'Failed to list pet. Please try again.';
+            }
+        });
+
+        // Image upload handling - multiple images
+        let uploadedImages = [];
+
+        document.getElementById('petImageInput').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const remaining = 4 - uploadedImages.length;
+            const toProcess = files.slice(0, remaining);
+
+            toProcess.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`${file.name} is too large. Max 5MB per image.`);
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImages.push(event.target.result);
+                    renderImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        function renderImagePreviews() {
+            const container = document.getElementById('imagePreviews');
+            container.innerHTML = uploadedImages.map((src, i) => `
+                <div style="position:relative; display:inline-block;">
+                    <img src="${src}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #dcd7f8;">
+                    <button type="button" onclick="removeUploadedImage(${i})" style="position:absolute;top:-6px;right:-6px;background:#dc3545;color:white;border:none;border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;line-height:1;">✕</button>
+                </div>
+            `).join('');
+            document.getElementById('imageUploadArea').style.borderColor = uploadedImages.length > 0 ? 'var(--text-dark,#3f3b57)' : '#dcd7f8';
+        }
+
+        function removeUploadedImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        function removeImage() {
+            uploadedImages = [];
+            renderImagePreviews();
+            document.getElementById('petImageInput').value = '';
+        }
+
+        // Edit modal functions
+        function openEditModal(pet) {
+            document.getElementById('editPetId').value = pet._id;
+            document.getElementById('editPetName').value = pet.name;
+            document.getElementById('editPetSpecies').value = pet.species;
+            document.getElementById('editPetBreed').value = pet.breed;
+            document.getElementById('editPetAge').value = pet.age;
+            document.getElementById('editPetGender').value = pet.gender;
+            document.getElementById('editPetStatus').value = pet.status;
+            document.getElementById('editPetDescription').value = pet.description || '';
+            document.getElementById('editFormMessage').textContent = '';
+            document.getElementById('editPetModal').style.display = 'block';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editPetModal').style.display = 'none';
+        }
+
+        document.getElementById('editPetForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('editFormMessage');
+            const petId = document.getElementById('editPetId').value;
+
+            try {
+                await PetsAPI.update(petId, {
+                    name: document.getElementById('editPetName').value,
+                    species: document.getElementById('editPetSpecies').value,
+                    breed: document.getElementById('editPetBreed').value,
+                    age: parseInt(document.getElementById('editPetAge').value),
+                    gender: document.getElementById('editPetGender').value,
+                    status: document.getElementById('editPetStatus').value,
+                    description: document.getElementById('editPetDescription').value
+                });
+                msg.style.color = 'green';
+                msg.textContent = 'Listing updated successfully!';
+                setTimeout(() => { closeEditModal(); loadMyPets(); }, 1000);
+            } catch (error) {
+                msg.style.color = 'red';
+                msg.textContent = error.message || 'Update failed.';
+            }
+        });
+
+        document.getElementById('editPetModal').addEventListener('click', function(e) {
+            if (e.target === this) closeEditModal();
+        });
+
+        // Close modal on outside click
+        document.getElementById('addPetModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAddPetModal();
+        });
+
+        // Admin Add Pet form
+        let adminUploadedImages = [];
+
+        document.getElementById('adminPetImageInput').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const remaining = 4 - adminUploadedImages.length;
+            files.slice(0, remaining).forEach(file => {
+                if (file.size > 5 * 1024 * 1024) { alert(`${file.name} is too large.`); return; }
+                const reader = new FileReader();
+                reader.onload = ev => { adminUploadedImages.push(ev.target.result); renderAdminPreviews(); };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        function renderAdminPreviews() {
+            document.getElementById('adminImagePreviews').innerHTML = adminUploadedImages.map((src, i) => `
+                <div style="position:relative;display:inline-block;">
+                    <img src="${src}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:2px solid #dcd7f8;">
+                    <button type="button" onclick="adminUploadedImages.splice(${i},1);renderAdminPreviews();" style="position:absolute;top:-6px;right:-6px;background:#dc3545;color:white;border:none;border-radius:50%;width:20px;height:20px;font-size:12px;cursor:pointer;">✕</button>
+                </div>`).join('');
+        }
+
+        document.getElementById('adminAddPetForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('adminPetFormMsg');
+            try {
+                await PetsAPI.create({
+                    name: document.getElementById('adminPetName').value,
+                    species: document.getElementById('adminPetSpecies').value,
+                    breed: document.getElementById('adminPetBreed').value,
+                    age: parseInt(document.getElementById('adminPetAge').value),
+                    gender: document.getElementById('adminPetGender').value,
+                    status: document.getElementById('adminPetStatus').value,
+                    location: document.getElementById('adminPetLocation').value,
+                    description: document.getElementById('adminPetDescription').value,
+                    image: adminUploadedImages[0] || '',
+                    images: adminUploadedImages
+                });
+                msg.style.color = 'green';
+                msg.textContent = '✓ Pet added successfully!';
+                this.reset();
+                adminUploadedImages = [];
+                renderAdminPreviews();
+                await loadAdminAllPets();
+                const allPets = await PetsAPI.getAll();
+                document.getElementById('totalPets').textContent = allPets.length;
+            } catch (err) {
+                msg.style.color = 'red';
+                msg.textContent = err.message || 'Failed to add pet.';
+            }
+        });
+    </script>
+</body>
+</html>
